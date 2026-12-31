@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031c1c">
+<title>Sende</title>
+<style>
+/*FONT*/
+:root{--canvas:#eefaf6;--paper:#fff;--soft:#e0f0eb;--ink:#031c1c;--body:#031c1c;--muted:#3e5453;--line:#c6dad5;--edge:#5b7572;--active:#cde2dd;--primary:#004e46;--on:#fff;--strong:#004e46;--green:#004e46;--warn:#744500;--bad:#a3211a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--canvas:#031c1c;--paper:#004e46;--soft:#0b3130;--ink:#fff;--body:#fff;--muted:#b5cbc5;--line:#2a6a62;--edge:#9dbbb4;--active:#12403d;--primary:#56f1c4;--on:#031c1c;--strong:#56f1c4;--green:#56f1c4;--warn:#ffd88a;--bad:#ffc2bb}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 Manrope,system-ui,-apple-system,Roboto,sans-serif;background:var(--canvas);color:var(--ink)}
+main,header{max-width:560px;margin:0 auto;padding:0 16px}
+main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:18px}
+header svg{width:32px;height:32px;color:var(--strong)}
+h1{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.018em;margin:0;flex:1}
+h2{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.018em;margin:0 0 4px;overflow-wrap:anywhere}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.pill{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--green)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.pill.off{color:var(--warn)}
+.pill.off:before{background:var(--warn)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:14px}
+.center{text-align:center}
+button,a.btn{appearance:none;border:1px solid transparent;border-radius:8px;background:var(--primary);color:var(--on);font:inherit;font-weight:600;letter-spacing:inherit;padding:14px 16px;width:100%;min-height:48px;cursor:pointer;display:block;text-align:center;text-decoration:none}
+button:active,a.btn:active{transform:scale(.98)}
+button:focus-visible,a.btn:focus-visible,input:focus-visible{outline:3px solid var(--strong);outline-offset:2px}
+.stats{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:14px;font-variant-numeric:tabular-nums}
+.stats b{font-weight:600;color:var(--strong)}
+.note{padding:12px 0;border-top:1px solid var(--line)}
+.note:first-child{border-top:0;padding-top:0}
+.note p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:9em;overflow:auto}
+.pair{display:flex;gap:10px}
+.pair>*{flex:1}
+.alt{background:var(--paper)!important;border-color:var(--edge)!important;color:var(--ink)!important}
+.small{min-height:44px;padding:10px 14px;font-size:14px}
+#folderBtn{margin-top:10px}
+textarea{display:block;width:100%;font:inherit;font-size:16px;letter-spacing:inherit;padding:12px;margin:0 0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--strong);outline-offset:2px}
+.file{display:flex;align-items:center;gap:12px}
+.file>.mid{flex:1;min-width:0}
+.pic{width:52px;height:52px;flex:none;border-radius:8px;object-fit:cover;background:var(--active);border:0;padding:0;display:block}
+button.pic{min-height:0;overflow:hidden;cursor:zoom-in}
+button.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.file input{width:22px;height:22px;margin:0;accent-color:var(--primary);flex:none}
+.tap{display:flex;align-items:center;justify-content:center;width:44px;height:48px;margin:0 -10px 0 -11px;flex:none}
+#look{position:fixed;inset:0;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#031c1c;color:#fff}
+#look[open]{display:flex;flex-direction:column}
+#look img{flex:1;min-height:0;width:100%;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#look p{margin:0;padding:12px 16px;text-align:center;font-size:14px}
+#look button{width:auto;margin:0;background:#0b3130;color:#fff;border-color:#2a6a62}
+#lookNav{padding:0 16px 10px}
+#look #lookNext{background:#56f1c4;color:#031c1c;border-color:#56f1c4}
+#look #lookClose{margin:0 16px calc(16px + env(safe-area-inset-bottom))}
+h3{font-size:16px;font-weight:600;margin:0 0 10px}
+.drag main{outline:3px dashed var(--primary);outline-offset:-4px;border-radius:16px}
+:lang(ar) body,:lang(ur) body,:lang(hi) body,:lang(ar) *,:lang(ur) *,:lang(hi) *{letter-spacing:0}
+.muted{color:var(--muted);font-size:14px;margin:14px 0 0}
+.row{padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row:last-child{padding-bottom:0}
+.name{font-weight:600;word-break:break-all}
+.bar{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin:9px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--primary);border-radius:inherit;transition:width .35s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.done .bar{display:none}
+.done .st{color:var(--green)}
+.err .st{color:var(--bad)}
+.acts{display:flex;gap:8px;flex-shrink:0}
+.acts a.btn,.acts button{width:auto;min-height:44px;padding:11px 16px;font-size:14px}
+.acts .alt{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.spin{width:34px;height:34px;margin:6px auto 12px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:4s}.bar>i{transition:none}}
+#saveAll,#savePicked,#toPhotos{margin-top:12px}
+#remember{margin-bottom:14px}
+#pinForm{margin-top:16px}
+#spinForm{margin-top:14px}
+#spinText{margin:0 0 10px;font-size:14px}
+#pinIn,.pinIn{width:100%;font:inherit;font-size:25px;font-weight:600;letter-spacing:.16em;text-align:center;padding:12px;margin-bottom:12px;border:1px solid var(--edge);border-radius:8px;background:var(--soft);color:var(--ink)}
+</style></head>
+<body>
+<header><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z"/><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z" transform="rotate(120 50 50)"/><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z" transform="rotate(240 50 50)"/></svg><h1>Sende</h1><span class="pill" id="conn" hidden></span></header>
+<main>
+
+<section class="card center" id="msg">
+  <div class="spin" id="spin"></div>
+  <p id="msgText" style="margin:0"></p>
+  <form id="pinForm" hidden>
+    <input id="pinIn" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN">
+    <button type="submit" data-t="connect"></button>
+  </form>
+</section>
+
+<button id="remember" class="alt" data-t="remember" hidden></button>
+
+<section class="card" id="notes" hidden></section>
+
+<!-- Files this device can download -->
+<section class="card" id="get" hidden>
+  <h2 id="getTitle"></h2>
+  <p class="sub" id="getSub"></p>
+  <div id="files"></div>
+  <button id="toPhotos" data-t="toPhotos" hidden></button>
+  <button id="savePicked" class="alt" hidden></button>
+  <button id="saveAll" class="alt" data-t="saveAll" hidden></button>
+  <p class="muted" id="getHint"></p>
+</section>
+
+<!-- Sending from this device -->
+<div id="put" hidden>
+  <section class="card">
+    <h2 id="putTitle"></h2>
+    <p class="sub" data-t="anyFiles"></p>
+    <input type="file" id="pick" multiple hidden>
+    <input type="file" id="pickDir" webkitdirectory hidden>
+    <button id="pickBtn" data-t="chooseFiles"></button>
+    <button id="folderBtn" class="alt" data-t="chooseFolder" hidden></button>
+    <form id="spinForm" hidden>
+      <p class="muted" id="spinText" role="alert"></p>
+      <input class="pinIn" id="spinIn" dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="PIN" aria-label="PIN">
+      <button type="submit" data-t="send"></button>
+    </form>
+    <div class="stats"><span id="sum"></span><b id="speed" dir="ltr"></b></div>
+    <p class="muted" data-t="keepOpen"></p>
+  </section>
+  <section class="card" id="queue" hidden></section>
+  <section class="card">
+    <h3 data-t="textTitle"></h3>
+    <textarea id="textIn" rows="2" dir="auto" maxlength="60000" aria-labelledby="textTitle"></textarea>
+    <button id="textBtn" class="alt" data-t="sendText"></button>
+  </section>
+</div>
+</main>
+<dialog id="look"><img alt=""><p></p><div class="pair" id="lookNav"><button id="lookPrev" data-t="prev"></button><button id="lookNext" data-t="next"></button></div><button id="lookClose" data-t="close"></button></dialog>
+<script>
+const T = {
+en:{waitAccept:"Waiting for {0} to accept…",declined:"{0} declined",spinAsk:"{0} asks for a PIN before you can send. Its owner can tell you.",spinBad:"That PIN isn't right. Ask the owner of {0}.",send:"Send",toPhotos:"Save photos to Photos",next:"Next",prev:"Previous",toFiles:"Save to Files",connect:'Connect',connecting:'Connecting…',connected:'Connected',reconnecting:'Reconnecting…',saveAll:'Save all',anyFiles:'Photos, videos or any files',chooseFiles:'Choose files',chooseFolder:'Choose a folder',keepOpen:"Keep this page open and the screen on until it finishes. If it stops, choose the same files again and it continues where it left off.",textTitle:'Text or link',sendText:'Send text',textSent:'Sent',copy:'Copy',copied:'Copied',open:'Open link',typePin:'Type the PIN shown on the other phone, or scan its QR code.',badPin:"That PIN didn't work. Scan the QR code on the other phone again, or type the PIN it shows.",noReach:"Can't reach the other phone yet. Make sure this device joined its Wi-Fi. If it still doesn't work, turn off mobile data for a moment.",other:'the other phone',from:'Files from {0}',to:'Send to {0}',file1:'1 file',files:'{0} files',save:'Save',saveZip:'Save ZIP',saved:'saved',hintIos:"To put a photo in your Photos app: tap its picture, then press and hold it and choose Save to Photos. For a video: tap Save, open it in the Files app, then tap Share and Save Video.",jpg:"Save as JPG",savePicked:"Save {0} ticked as ZIP",tick:"Tick {0}",remember:"Remember this computer",remembered:"This computer is remembered",close:"Close",hold:"Press and hold the photo, then choose Save to Photos",look:"Look at {0}",hint:'Saved files go to your Downloads folder.',of:'{0} of {1}',waiting:'Waiting',starting:'Starting…',saving:'Saving…',sent:'Sent',sentAs:'Sent (saved as {0})',already:'Already on {0}',failed:'Failed: {0}. Choose it again to continue.',noConn:'connection lost',nothing:'Nothing to download yet'},
+ur:{waitAccept:"{0} کے قبول کرنے کا انتظار ہے…",declined:"{0} نے قبول نہیں کیا",spinAsk:"بھیجنے سے پہلے {0} کو PIN چاہیے۔ اس کے مالک سے پوچھیں۔",spinBad:"یہ PIN درست نہیں۔ {0} کے مالک سے پوچھیں۔",send:"بھیجیں",toPhotos:"تصاویر کو Photos میں محفوظ کریں",next:"اگلی",prev:"پچھلی",toFiles:"Files میں محفوظ کریں",connect:'جوڑیں',connecting:'جڑ رہا ہے…',connected:'جڑ گیا',reconnecting:'دوبارہ جڑ رہا ہے…',saveAll:'سب محفوظ کریں',anyFiles:'تصاویر، ویڈیوز یا کوئی بھی فائل',chooseFiles:'فائلیں منتخب کریں',chooseFolder:'فولڈر منتخب کریں',keepOpen:'مکمل ہونے تک یہ صفحہ کھلا اور اسکرین آن رکھیں۔ اگر رک جائے تو وہی فائلیں دوبارہ منتخب کریں، منتقلی وہیں سے جاری ہوگی۔',textTitle:'متن یا لنک',sendText:'متن بھیجیں',textSent:'بھیج دیا',copy:'کاپی کریں',copied:'کاپی ہو گیا',open:'لنک کھولیں',typePin:'دوسرے فون پر دکھایا گیا PIN لکھیں، یا اس کا QR کوڈ اسکین کریں۔',badPin:'یہ PIN درست نہیں۔ دوسرے فون کا QR کوڈ دوبارہ اسکین کریں یا اس پر دکھایا گیا PIN لکھیں۔',noReach:'دوسرے فون سے رابطہ نہیں ہو رہا۔ یقینی بنائیں کہ یہ ڈیوائس اس کے وائی فائی سے جڑی ہے۔ پھر بھی نہ چلے تو کچھ دیر کے لیے موبائل ڈیٹا بند کریں۔',other:'دوسرا فون',from:'{0} سے فائلیں',to:'{0} کو بھیجیں',file1:'1 فائل',files:'{0} فائلیں',save:'محفوظ کریں',saveZip:'ZIP محفوظ کریں',saved:'محفوظ',hintIos:"تصویر کو Photos ایپ میں ڈالنے کے لیے: اس کی تصویر دبائیں، پھر اسے دبا کر رکھیں اور Save to Photos منتخب کریں۔ ویڈیو کے لیے: محفوظ کریں، اسے Files ایپ میں کھولیں، پھر Share اور Save Video دبائیں۔",jpg:"JPG محفوظ کریں",savePicked:"منتخب {0} کو ZIP میں محفوظ کریں",tick:"{0} منتخب کریں",remember:"اس کمپیوٹر کو یاد رکھیں",remembered:"یہ کمپیوٹر یاد رکھ لیا گیا",close:"بند کریں",hold:"تصویر کو دبا کر رکھیں، پھر Save to Photos منتخب کریں",look:"{0} دیکھیں",hint:'محفوظ فائلیں Downloads فولڈر میں جاتی ہیں۔',of:'{1} میں سے {0}',waiting:'انتظار',starting:'شروع ہو رہا ہے…',saving:'محفوظ ہو رہا ہے…',sent:'بھیج دیا',sentAs:'بھیج دیا ({0} کے نام سے)',already:'{0} پر پہلے سے موجود',failed:'ناکام: {0}۔ جاری رکھنے کے لیے دوبارہ منتخب کریں۔',noConn:'رابطہ ٹوٹ گیا',nothing:'ابھی کوئی فائل نہیں'},
+hi:{waitAccept:"{0} के स्वीकार करने का इंतज़ार…",declined:"{0} ने मना कर दिया",spinAsk:"भेजने से पहले {0} को PIN चाहिए। उसके मालिक से पूछें।",spinBad:"यह PIN सही नहीं है। {0} के मालिक से पूछें।",send:"भेजें",toPhotos:"फ़ोटो को Photos में सेव करें",next:"अगली",prev:"पिछली",toFiles:"Files में सेव करें",connect:'कनेक्ट करें',connecting:'कनेक्ट हो रहा है…',connected:'कनेक्ट हो गया',reconnecting:'फिर से कनेक्ट हो रहा है…',saveAll:'सभी सेव करें',anyFiles:'फ़ोटो, वीडियो या कोई भी फ़ाइल',chooseFiles:'फ़ाइलें चुनें',chooseFolder:'फ़ोल्डर चुनें',keepOpen:'पूरा होने तक यह पेज खुला और स्क्रीन चालू रखें। रुक जाए तो वही फ़ाइलें फिर से चुनें, ट्रांसफ़र वहीं से जारी रहेगा।',textTitle:'टेक्स्ट या लिंक',sendText:'टेक्स्ट भेजें',textSent:'भेज दिया',copy:'कॉपी करें',copied:'कॉपी हो गया',open:'लिंक खोलें',typePin:'दूसरे फ़ोन पर दिख रहा PIN लिखें या उसका QR कोड स्कैन करें।',badPin:'यह PIN सही नहीं है। दूसरे फ़ोन का QR कोड फिर से स्कैन करें या उस पर दिख रहा PIN लिखें।',noReach:'दूसरे फ़ोन से संपर्क नहीं हो रहा। देखें कि यह डिवाइस उसके वाई-फ़ाई से जुड़ा है। फिर भी न चले तो थोड़ी देर के लिए मोबाइल डेटा बंद करें।',other:'दूसरा फ़ोन',from:'{0} की फ़ाइलें',to:'{0} को भेजें',file1:'1 फ़ाइल',files:'{0} फ़ाइलें',save:'सेव करें',saveZip:'ZIP सेव करें',saved:'सेव हो गई',hintIos:"फ़ोटो को Photos ऐप में डालने के लिए: उसकी तस्वीर दबाएँ, फिर दबाकर रखें और Save to Photos चुनें। वीडियो के लिए: सेव करें, उसे Files ऐप में खोलें, फिर Share और Save Video दबाएँ।",jpg:"JPG सेव करें",savePicked:"चुनी हुई {0} ZIP में सेव करें",tick:"{0} चुनें",remember:"इस कंप्यूटर को याद रखें",remembered:"यह कंप्यूटर याद रहेगा",close:"बंद करें",hold:"फ़ोटो को दबाकर रखें, फिर Save to Photos चुनें",look:"{0} देखें",hint:'सेव की गई फ़ाइलें Downloads फ़ोल्डर में जाती हैं।',of:'{1} में से {0}',waiting:'इंतज़ार',starting:'शुरू हो रहा है…',saving:'सेव हो रहा है…',sent:'भेज दिया',sentAs:'भेज दिया ({0} नाम से)',already:'{0} पर पहले से है',failed:'नहीं भेजा जा सका: {0}। जारी रखने के लिए फिर से चुनें।',noConn:'कनेक्शन टूट गया',nothing:'अभी कोई फ़ाइल नहीं'},
+ar:{waitAccept:"بانتظار قبول {0}…",declined:"رفض {0} الاستلام",spinAsk:"يطلب {0} رمز PIN قبل الإرسال. اسأل صاحب الجهاز عنه.",spinBad:"رمز PIN غير صحيح. اسأل صاحب {0}.",send:"إرسال",toPhotos:"حفظ الصور في Photos",next:"التالية",prev:"السابقة",toFiles:"حفظ في Files",connect:'اتصال',connecting:'جارٍ الاتصال…',connected:'متصل',reconnecting:'جارٍ إعادة الاتصال…',saveAll:'حفظ الكل',anyFiles:'صور أو فيديوهات أو أي ملفات',chooseFiles:'اختيار ملفات',chooseFolder:'اختيار مجلد',keepOpen:'أبقِ هذه الصفحة مفتوحة والشاشة مضاءة حتى الانتهاء. إذا توقف النقل فاختر الملفات نفسها مرة أخرى وسيكمل من حيث توقف.',textTitle:'نص أو رابط',sendText:'إرسال النص',textSent:'تم الإرسال',copy:'نسخ',copied:'تم النسخ',open:'فتح الرابط',typePin:'اكتب رمز PIN الظاهر على الهاتف الآخر أو امسح رمز QR.',badPin:'رمز PIN غير صحيح. امسح رمز QR على الهاتف الآخر مرة أخرى أو اكتب الرمز الظاهر عليه.',noReach:'تعذّر الوصول إلى الهاتف الآخر. تأكد من اتصال هذا الجهاز بشبكة Wi-Fi الخاصة به. إذا استمرت المشكلة فأوقف بيانات الجوال مؤقتًا.',other:'الهاتف الآخر',from:'ملفات من {0}',to:'إرسال إلى {0}',file1:'ملف واحد',files:'عدد الملفات: {0}',save:'حفظ',saveZip:'حفظ ZIP',saved:'تم الحفظ',hintIos:"لإضافة صورة إلى تطبيق Photos: اضغط الصورة ثم اضغط عليها مطولًا واختر Save to Photos. للفيديو: اضغط حفظ، وافتحه في تطبيق Files، ثم اضغط Share ثم Save Video.",jpg:"حفظ بصيغة JPG",savePicked:"حفظ المحدد ({0}) في ملف ZIP",tick:"تحديد {0}",remember:"تذكّر هذا الكمبيوتر",remembered:"تم تذكّر هذا الكمبيوتر",close:"إغلاق",hold:"اضغط مطولًا على الصورة ثم اختر Save to Photos",look:"عرض {0}",hint:'تُحفظ الملفات في مجلد Downloads.',of:'{0} من {1}',waiting:'في الانتظار',starting:'جارٍ البدء…',saving:'جارٍ الحفظ…',sent:'تم الإرسال',sentAs:'تم الإرسال (باسم {0})',already:'موجود مسبقًا على {0}',failed:'فشل: {0}. اختره مرة أخرى للمتابعة.',noConn:'انقطع الاتصال',nothing:'لا توجد ملفات بعد'},
+id:{waitAccept:"Menunggu {0} menerima…",declined:"{0} menolak",spinAsk:"{0} meminta PIN sebelum Anda bisa mengirim. Tanyakan kepada pemiliknya.",spinBad:"PIN salah. Tanyakan kepada pemilik {0}.",send:"Kirim",toPhotos:"Simpan foto ke Photos",next:"Berikutnya",prev:"Sebelumnya",toFiles:"Simpan ke Files",connect:'Hubungkan',connecting:'Menghubungkan…',connected:'Terhubung',reconnecting:'Menghubungkan lagi…',saveAll:'Simpan semua',anyFiles:'Foto, video, atau file apa pun',chooseFiles:'Pilih file',chooseFolder:'Pilih folder',keepOpen:'Biarkan halaman ini terbuka dan layar menyala sampai selesai. Jika berhenti, pilih file yang sama lagi dan transfer akan dilanjutkan.',textTitle:'Teks atau tautan',sendText:'Kirim teks',textSent:'Terkirim',copy:'Salin',copied:'Disalin',open:'Buka tautan',typePin:'Ketik PIN yang tampil di ponsel lain, atau pindai kode QR-nya.',badPin:'PIN salah. Pindai lagi kode QR di ponsel lain, atau ketik PIN yang tampil.',noReach:'Ponsel lain belum bisa dijangkau. Pastikan perangkat ini sudah terhubung ke Wi-Fi-nya. Jika belum berhasil, matikan data seluler sebentar.',other:'ponsel lain',from:'File dari {0}',to:'Kirim ke {0}',file1:'1 file',files:'{0} file',save:'Simpan',saveZip:'Simpan ZIP',saved:'tersimpan',hintIos:"Untuk memasukkan foto ke aplikasi Photos: ketuk gambarnya, lalu tekan lama dan pilih Save to Photos. Untuk video: ketuk Simpan, buka di aplikasi Files, lalu ketuk Share dan Save Video.",jpg:"Simpan sebagai JPG",savePicked:"Simpan {0} terpilih sebagai ZIP",tick:"Pilih {0}",remember:"Ingat komputer ini",remembered:"Komputer ini diingat",close:"Tutup",hold:"Tekan lama fotonya, lalu pilih Save to Photos",look:"Lihat {0}",hint:'File tersimpan di folder Downloads.',of:'{0} dari {1}',waiting:'Menunggu',starting:'Memulai…',saving:'Menyimpan…',sent:'Terkirim',sentAs:'Terkirim (disimpan sebagai {0})',already:'Sudah ada di {0}',failed:'Gagal: {0}. Pilih lagi untuk melanjutkan.',noConn:'koneksi terputus',nothing:'Belum ada file'},
+};
+const LANG = (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2).toLowerCase().replace('in', 'id')).find(l => T[l]) || 'en';
+// Names and numbers keep their own direction inside Urdu and Arabic.
+const RTL = LANG === 'ar' || LANG === 'ur';
+const t = (k, ...a) => (T[LANG][k] || T.en[k]).replace(/\{(\d)\}/g, (_, i) => RTL ? '\u2068' + a[i] + '\u2069' : a[i]);
+document.documentElement.lang = LANG;
+document.documentElement.dir = RTL ? 'rtl' : 'ltr';
+for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
+
+const $ = id => document.getElementById(id);
+const PAR = 4, RETRIES = 30;
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+$('msgText').textContent = t('connecting');
+$('textIn').setAttribute('aria-label', t('textTitle'));
+
+// Lets several devices take part at once, each with its own progress.
+let ME = store.get('sende-id');
+if (!ME) { ME = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); store.set('sende-id', ME); }
+
+// The QR code carries the PIN, so scanning connects straight away.
+let PIN = store.get('pt2-pin');
+const urlPin = new URLSearchParams(location.search).get('pin');
+if (urlPin) { PIN = urlPin; store.set('pt2-pin', PIN); history.replaceState(null, '', '/'); }
+
+const fmt = b => { const u = ['B','KB','MB','GB','TB']; let i = 0; while (b >= 1000 && i < 4) { b /= 1000; i++; } return (i ? b.toFixed(1) : b) + ' ' + u[i]; };
+// A remembered computer uses its own long key, so nobody has to type the PIN again.
+let KEY = store.get('sende-key'), REMEMBERED = false;
+const way = () => PIN ? {p: PIN} : {k: KEY};
+const qs = o => new URLSearchParams({...o, ...way(), c: ME}).toString();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+let MODE = '', DEVICE = t('other');
+
+function showMsg(text, spin) {
+  $('msg').hidden = false; $('msgText').textContent = text; $('spin').hidden = !spin; $('pinForm').hidden = true;
+}
+function askPin(text) { showMsg(text, false); $('pinForm').hidden = false; }
+$('pinForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('pinIn').value.trim();
+  if (!v) return;
+  PIN = v; store.set('pt2-pin', v); $('pinIn').value = '';
+  showMsg(t('connecting'), true);
+  tick();
+};
+
+async function ping() {
+  try {
+    const r = await fetch('/api/ping?' + qs({}), {cache: 'no-store'});
+    if (r.status === 403) return 'pin';
+    if (!r.ok) return 'down';
+    return await r.json();
+  } catch (e) { return 'down'; }
+}
+
+let busyTick = false;
+async function tick() {
+  if (busyTick || (!PIN && !KEY)) return;
+  busyTick = true;
+  try {
+    const r = await ping();
+    if (r === 'pin') {
+      MODE = ''; $('conn').hidden = $('get').hidden = $('put').hidden = $('notes').hidden = true;
+      if (PIN) { PIN = ''; if (KEY) { busyTick = false; return tick(); } askPin(t('badPin')); }
+      else { KEY = ''; askPin(t('typePin')); }
+      return;
+    }
+    if (r === 'down') {
+      $('conn').hidden = false; $('conn').className = 'pill off'; $('conn').textContent = t('reconnecting');
+      if (!MODE) showMsg(t('noReach'), true);
+      return;
+    }
+    $('conn').hidden = false; $('conn').className = 'pill'; $('conn').textContent = t('connected');
+    $('msg').hidden = true;
+    DEVICE = r.device || DEVICE;
+    REMEMBERED = REMEMBERED || r.remembered;
+    $('remember').hidden = r.mode !== 'both' || REMEMBERED || /Mobi|Android|iPhone|iPad/.test(navigator.userAgent);
+    if (r.mode !== MODE) { MODE = r.mode; setupMode(); }
+    if (MODE !== 'receive') await loadFiles();
+  } finally { busyTick = false; }
+}
+
+function setupMode() {
+  $('get').hidden = MODE === 'receive';
+  $('put').hidden = MODE === 'send';
+  $('getTitle').textContent = t('from', DEVICE);
+  $('putTitle').textContent = t('to', DEVICE);
+  $('getHint').textContent = t(IOS ? 'hintIos' : 'hint');
+}
+
+$('remember').onclick = async () => {
+  const key = [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join('');
+  try {
+    const r = await fetch('/api/trust?' + qs({key, name: navigator.platform || 'Computer'}), {method: 'POST'});
+    if (!r.ok) return;
+    KEY = key; store.set('sende-key', key); REMEMBERED = true;
+    $('remember').textContent = t('remembered'); $('remember').disabled = true;
+  } catch (e) {}
+};
+
+// ------------------------------------------------------------------ text and links
+
+// This page isn't https, so browsers may not offer the modern clipboard. Selecting still works.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const a = el('textarea'); a.value = text; a.style.cssText = 'position:fixed;top:0;opacity:0'; a.readOnly = true;
+  document.body.append(a); a.select(); a.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  a.remove(); return ok;
+}
+
+let notesKey = '';
+function showNotes(list) {
+  const key = list.map(n => n.id).join();
+  if (key === notesKey) return;
+  notesKey = key;
+  $('notes').textContent = ''; $('notes').hidden = !list.length;
+  for (const n of list) {
+    const box = el('div', 'note'), p = el('p', '', n.text), acts = el('div', 'pair'), c = el('button', 'small alt', t('copy'));
+    p.dir = 'auto';
+    c.onclick = async () => { if (await copyText(n.text)) { c.textContent = t('copied'); setTimeout(() => { c.textContent = t('copy'); }, 1500); } };
+    acts.append(c);
+    if (/^https?:\/\/\S+$/i.test(n.text)) { const a = el('a', 'btn small', t('open')); a.href = n.text; a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.append(a); }
+    box.append(p, acts); $('notes').append(box);
+  }
+}
+
+$('textBtn').onclick = async () => {
+  const text = $('textIn').value.trim(), b = $('textBtn');
+  if (!text) { $('textIn').focus(); return; }
+  b.disabled = true;
+  let ok = false, why = t('noConn');
+  try {
+    const r = await fetch('/api/text?' + qs({}), {method: 'POST', body: text});
+    ok = r.ok; if (!ok) why = (await r.json()).error || why;
+  } catch (e) {}
+  b.disabled = false;
+  if (ok) $('textIn').value = '';
+  b.textContent = ok ? t('textSent') : why;
+  setTimeout(() => { b.textContent = t('sendText'); }, ok ? 1500 : 4000);
+};
+
+// ------------------------------------------------------------------ download
+
+let filesKey = null;
+const rows = new Map();
+const dlUrl = f => '/dl/' + encodeURIComponent(f.id) + '?' + qs({});
+const count = n => n === 1 ? t('file1') : t('files', n);
+
+async function loadFiles() {
+  let r;
+  try { r = await (await fetch('/api/outbox?' + qs({}), {cache: 'no-store'})).json(); } catch (e) { return; }
+  showNotes(r.texts || []);
+  const key = JSON.stringify(r.files.map(f => f.id));
+  if (key !== filesKey) {
+    filesKey = key;
+    const box = $('files');
+    box.textContent = ''; rows.clear();
+    for (const f of r.files) {
+      const row = el('div', 'row');
+      row.innerHTML = '<div class="file"><div class="mid"><div class="name" dir="auto"></div><div class="bar" hidden><i></i></div><div class="st meta"></div></div></div><div class="acts" style="justify-content:flex-end;margin-top:8px"></div>';
+      row.querySelector('.name').textContent = f.name;
+      const line = row.querySelector('.file'), acts = row.querySelector('.acts');
+      if (f.thumb) {
+        const img = el('img'); img.loading = 'lazy'; img.alt = ''; img.src = '/thumb/' + f.id + '?' + qs({});
+        let pic = img;
+        if (/^image\//.test(f.type)) { pic = el('button'); pic.append(img); pic.setAttribute('aria-label', t('look', f.name)); pic.onclick = () => look(f); }
+        pic.className = 'pic';
+        img.onerror = () => pic.remove();
+        line.prepend(pic);
+      }
+      if (!f.files && r.files.length > 1) {
+        const tap = el('label', 'tap'), box = el('input'); box.type = 'checkbox'; box.value = f.id; box.checked = picked.has(f.id); box.setAttribute('aria-label', t('tick', f.name));
+        box.onchange = () => { box.checked ? picked.add(f.id) : picked.delete(f.id); drawPicked(); };
+        tap.append(box); line.prepend(tap);
+      }
+      if (f.heic) { const j = el('a', 'btn alt', t('jpg')); j.href = '/jpg/' + encodeURIComponent(f.id) + '?' + qs({}); j.download = f.name.replace(/\.[^.]*$/, '.jpg'); acts.append(j); }
+      const a = el('a', 'btn save', t(f.files ? 'saveZip' : 'save'));
+      a.href = dlUrl(f); a.download = f.files ? f.name + '.zip' : f.name;
+      acts.append(a);
+      if (!f.heic) { acts.removeAttribute('style'); line.append(acts); }
+      box.append(row); rows.set(f.id, row);
+    }
+    for (const id of [...picked]) if (!rows.has(id)) picked.delete(id);
+    drawPicked();
+    $('getSub').textContent = r.files.length ? count(r.files.length) : t('nothing');
+    photos = r.files.filter(f => !f.files && /^image\//.test(f.type));
+    $('toPhotos').hidden = !IOS || !photos.length;
+    $('saveAll').hidden = r.files.length < 2;
+    $('getHint').hidden = !r.files.length;
+    // Only text was sent: no need for an empty file list.
+    $('get').hidden = !r.files.length && (r.texts || []).length > 0;
+  }
+  for (const f of r.files) {
+    const row = rows.get(f.id); if (!row) continue;
+    const sent = Math.min(f.sent || 0, f.size), st = row.querySelector('.st'), bar = row.querySelector('.bar');
+    const size = (f.files ? count(f.files) + ', ' : '') + fmt(f.size);
+    row.className = f.done ? 'row done' : 'row';
+    if (f.done) st.textContent = size + ', ' + t('saved');
+    else if (sent > 0) {
+      bar.hidden = false; bar.firstChild.style.width = (sent / f.size * 100).toFixed(1) + '%';
+      st.textContent = size + ', ' + Math.floor(sent / f.size * 100) + '%';
+    } else { bar.hidden = true; st.textContent = size; }
+  }
+}
+
+$('saveAll').onclick = async () => {
+  for (const a of document.querySelectorAll('#files a.save')) { a.click(); await sleep(1200); }
+};
+
+const picked = new Set();
+function drawPicked() {
+  $('savePicked').hidden = !picked.size;
+  $('savePicked').textContent = t('savePicked', picked.size);
+}
+$('savePicked').onclick = () => {
+  const a = el('a'); a.href = '/zip?' + qs({ids: [...picked].join(',')}); a.download = 'Sende files.zip';
+  document.body.append(a); a.click(); a.remove();
+};
+
+// Full size, as a real picture: on an iPhone, pressing and holding it offers "Save to Photos".
+// This page can't be https (no one can issue a certificate for a phone's own address), and Safari
+// hands photos to the Photos app only from https pages. So this goes through them one by one.
+let photos = [], looking = null;
+function look(f) {
+  const d = $('look'), img = d.querySelector('img'), at = photos.indexOf(f);
+  looking = f;
+  $('lookNav').hidden = photos.length < 2;
+  $('lookPrev').disabled = at === 0;
+  $('lookNext').textContent = t(at === photos.length - 1 ? 'close' : 'next');
+  img.src = dlUrl(f) + '&view=1'; img.alt = f.name;
+  d.querySelector('p').textContent = (IOS ? t('hold') : f.name) + (photos.length > 1 ? ' (' + t('of', at + 1, photos.length) + ')' : '');
+  if (!d.open) d.showModal();
+}
+$('lookClose').onclick = () => $('look').close();
+$('lookPrev').onclick = () => step(-1);
+$('lookNext').onclick = () => step(1);
+function step(by) { const n = photos.indexOf(looking) + by; if (photos[n]) look(photos[n]); else $('look').close(); }
+$('toPhotos').onclick = () => look(photos[0]);
+$('look').onclose = () => { $('look').querySelector('img').removeAttribute('src'); };
+
+// ------------------------------------------------------------------ upload
+
+async function call(method, path, params) {
+  for (let a = 0; ; a++) {
+    let r;
+    try { r = await fetch(path + '?' + qs(params), {method}); }
+    catch (e) { if (a >= RETRIES) throw new Error(t('noConn')); await sleep(2000); continue; }
+    if (r.ok) return r.json();
+    let msg = 'HTTP ' + r.status;
+    try { msg = (await r.json()).error || msg; } catch (e) {}
+    throw new Error(msg);
+  }
+}
+
+let total = 0, done = 0, busy = false;
+const queue = [], samples = [];
+
+function updSum() { $('sum').textContent = total ? t('of', fmt(done), fmt(total)) : ''; }
+setManropeval(() => {
+  samples.push([performance.now(), done]);
+  if (samples.length > 4) samples.shift();
+  const [t0, b0] = samples[0], [t1, b1] = samples[samples.length - 1];
+  $('speed').textContent = busy && t1 > t0 ? fmt(Math.max(0, b1 - b0) / ((t1 - t0) / 1000)) + '/s' : '';
+}, 1000);
+
+const JUNK = /^(\.DS_Store|Thumbs\.db|desktop\.ini)$/i;
+$('pickBtn').onclick = () => $('pick').click();
+document.addEventListener('click', e => { if (e.target.closest('a.save')) { stayAwake(true); setTimeout(() => { if (!busy) stayAwake(false); }, 10 * 60000); } });
+$('folderBtn').onclick = () => $('pickDir').click();
+$('folderBtn').hidden = !('webkitdirectory' in $('pickDir'));
+$('pick').onchange = () => { for (const f of $('pick').files) addFile(f, ''); $('pick').value = ''; run(); };
+$('pickDir').onchange = () => {
+  for (const f of $('pickDir').files) if (!JUNK.test(f.name)) addFile(f, (f.webkitRelativePath || '').split('/').slice(0, -1).join('/'));
+  $('pickDir').value = ''; run();
+};
+// On a computer, files can also be dropped onto the page.
+const canDrop = e => MODE && MODE !== 'send' && e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragover', e => { if (canDrop(e)) { e.preventDefault(); document.body.classList.add('drag'); } });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
+addEventListener('drop', e => {
+  document.body.classList.remove('drag');
+  if (!canDrop(e)) return;
+  e.preventDefault();
+  const items = [...(e.dataTransfer.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry());
+  [...e.dataTransfer.files].forEach((f, i) => { if (!items[i] || items[i].isFile) addFile(f, ''); });
+  run();
+});
+
+function addFile(f, dir) {
+  const row = el('div', 'row');
+  row.innerHTML = '<div class="name" dir="auto"></div><div class="bar"><i></i></div><div class="meta"><span class="st"></span><span class="sz" dir="ltr"></span></div>';
+  row.querySelector('.name').textContent = (dir ? dir + '/' : '') + f.name;
+  row.querySelector('.st').textContent = t('waiting');
+  row.querySelector('.sz').textContent = fmt(f.size);
+  $('queue').append(row); $('queue').hidden = false;
+  queue.push({f, dir, el: row, sent: 0});
+  total += f.size; updSum();
+}
+
+function setRow(job, cls, text, frac) {
+  job.el.className = 'row ' + (cls || '');
+  job.el.querySelector('.st').textContent = text;
+  if (frac != null) job.el.querySelector('.bar>i').style.width = (frac * 100).toFixed(1) + '%';
+}
+function add(job, n) { job.sent += n; done += n; updSum(); }
+
+// Browsers only offer a real "stay awake" to https pages, so elsewhere a tiny silent video does it
+// (the clip is from NoSleep.js, MIT License).
+let lock = null, clip = null;
+const CLIP = 'data:video/mp4;base64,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';
+async function stayAwake(on) {
+  if (!on) { if (lock) { lock.release().catch(() => {}); lock = null; } if (clip) clip.pause(); return; }
+  if (navigator.wakeLock) { try { lock = lock || await navigator.wakeLock.request('screen'); return; } catch (e) {} }
+  if (!clip) {
+    clip = el('video'); clip.muted = true; clip.setAttribute('playsinline', ''); clip.src = CLIP; clip.title = 'Sende';
+    clip.ontimeupdate = () => { if (clip.currentTime > 0.5) clip.currentTime = Math.random() / 2; };
+  }
+  clip.play().catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && busy) { lock = null; stayAwake(true); } });
+
+let SPIN = '';
+function askSenderPin(bad) {
+  $('spinForm').hidden = false; $('spinText').textContent = t(bad ? 'spinBad' : 'spinAsk', DEVICE); $('spinIn').value = ''; $('spinIn').focus();
+  return new Promise(r => { $('spinForm').onsubmit = e => { e.preventDefault(); const v = $('spinIn').value.trim(); if (v) { $('spinForm').hidden = true; r(v); } }; });
+}
+
+/** Says what's coming and waits for a yes. Nothing is sent before that. */
+async function askFirst(jobs) {
+  for (const j of jobs) setRow(j, '', t('waitAccept', DEVICE));
+  const body = JSON.stringify({files: jobs.map(j => ({n: j.f.name, d: j.dir, s: j.f.size}))});
+  let id = '', misses = 0;
+  while (true) {
+    let r, a;
+    try {
+      r = id ? await fetch('/api/offer/' + id + '?' + qs({}), {cache: 'no-store'}) : await fetch('/api/offer?' + qs(SPIN ? {s: SPIN} : {}), {method: 'POST', body});
+      a = await r.json(); misses = 0;
+    } catch (e) { if (++misses > RETRIES) throw new Error(t('noConn')); await sleep(2000); continue; }
+    if (r.status === 401) { SPIN = await askSenderPin(!!SPIN); continue; }
+    if (r.status === 404 && id) { id = ''; continue; }
+    if (!r.ok) throw new Error(a.error || 'HTTP ' + r.status);
+    if (a.answer === 'ACCEPTED') return;
+    if (a.answer !== 'PENDING') throw new Error(t('declined', DEVICE));
+    id = a.id;
+    await sleep(700);
+  }
+}
+
+async function run() {
+  if (busy) return;
+  busy = true;
+  stayAwake(true);
+  while (queue.length) {
+    const jobs = queue.splice(0);
+    try { await askFirst(jobs); }
+    catch (e) { for (const j of jobs) { setRow(j, 'err', e.message); total -= j.f.size; } updSum(); continue; }
+    for (const job of jobs) {
+      try { await send(job); }
+      catch (e) { setRow(job, 'err', t('failed', e.message)); }
+    }
+  }
+  busy = false;
+  stayAwake(false);
+}
+
+async function send(job) {
+  const f = job.f, id = {name: f.name, size: f.size, ...(job.dir ? {dir: job.dir} : {})};
+  job.id = id;
+  setRow(job, '', t('starting'));
+  const st = await call('POST', '/api/start', id);
+  if (st.done) { add(job, f.size); setRow(job, 'done', t('already', DEVICE), 1); return; }
+  const C = st.chunk, n = Math.ceil(f.size / C), have = new Set(st.have), todo = [];
+  for (let i = 0; i < n; i++) {
+    if (have.has(i)) add(job, Math.min(C, f.size - i * C)); else todo.push(i);
+  }
+  const prog = () => setRow(job, '', Math.floor(f.size ? job.sent / f.size * 100 : 100) + '%', f.size ? job.sent / f.size : 1);
+  prog();
+  const worker = async () => { while (todo.length) await putChunk(job, todo.shift(), C, prog); };
+  await Promise.all(Array.from({length: Math.min(PAR, todo.length)}, worker));
+  setRow(job, '', t('saving'));
+  const r = await call('POST', '/api/finish', {...id, mtime: f.lastModified || 0});
+  if (!r.ok) throw new Error(t('noConn'));
+  setRow(job, 'done', r.saved === f.name ? t('sent') : t('sentAs', r.saved), 1);
+}
+
+function putChunk(job, i, C, prog) {
+  const f = job.f, start = i * C, blob = f.slice(start, Math.min(f.size, start + C));
+  return new Promise((resolve, reject) => {
+    let attempt = 0;
+    const go = () => {
+      const x = new XMLHttpRequest();
+      let last = 0;
+      const fail = msg => {
+        add(job, -last); prog();
+        if (x.status === 403 || x.status === 409 || ++attempt > RETRIES) reject(new Error(msg));
+        else setTimeout(go, 2000);
+      };
+      x.open('PUT', '/api/chunk?' + qs({...job.id, i}));
+      x.timeout = 180000;
+      x.upload.onprogress = e => { add(job, e.loaded - last); last = e.loaded; prog(); };
+      x.onload = () => {
+        if (x.status === 200) { add(job, blob.size - last); prog(); resolve(); }
+        else { let m = 'HTTP ' + x.status; try { m = JSON.parse(x.responseText).error || m; } catch (e) {} fail(m); }
+      };
+      x.onerror = x.ontimeout = () => fail(t('noConn'));
+      x.send(blob);
+    };
+    go();
+  });
+}
+
+// ------------------------------------------------------------------ start
+
+if (!PIN && !KEY) askPin(t('typePin'));
+tick();
+setManropeval(() => { if (!document.hidden) tick(); }, 3000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+</script>
+</body></html>

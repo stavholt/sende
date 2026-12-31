@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roles from the Stavholt design system -->
+<resources>
+    <color name="canvas">#EEFAF6</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="nav">#031C1C</color>
+    <color name="soft">#E0F0EB</color>
+    <color name="text">#031C1C</color>
+    <color name="body">#031C1C</color>
+    <color name="muted">#3E5453</color>
+    <color name="line">#C6DAD5</color>
+    <color name="edge">#5B7572</color>
+    <color name="active">#CDE2DD</color>
+    <color name="primary">#004E46</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="strong">#004E46</color>
+    <color name="green">#004E46</color>
+    <color name="mint">#D3F7EB</color>
+    <color name="sky">#E0F0EB</color>
+    <color name="blue">#031C1C</color>
+    <color name="danger">#A3211A</color>
+    <color name="danger_soft">#FCE8E6</color>
+    <color name="hero">#031C1C</color>
+    <color name="hero_line">#2A6A62</color>
+    <color name="hero_text">#B5CBC5</color>
+    <color name="hero_title">#FFFFFF</color>
+    <color name="hero_button">#56F1C4</color>
+    <color name="hero_on">#031C1C</color>
+    <color name="toast">#031C1C</color>
+    <color name="on_toast">#FFFFFF</color>
+    <color name="nav_on">#FFFFFF</color>
+    <color name="nav_off">#B5CBC5</color>
+    <color name="nav_mark">#56F1C4</color>
+    <color name="ripple">#14031C1C</color>
+    <color name="warning">#744500</color>
+</resources>

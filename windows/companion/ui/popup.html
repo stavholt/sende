@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<style>
+:root{--paper:#fff;--ink:#031c1c;--muted:#3e5453;--line:#c6dad5;--edge:#5b7572;--soft:#e0f0eb;--strong:#004e46;--go:#004e46;--on:#fff;--no:#a3211a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#004e46;--ink:#fff;--muted:#b5cbc5;--line:#2a6a62;--edge:#9dbbb4;--soft:#0b3130;--strong:#56f1c4;--go:#56f1c4;--on:#031c1c;--no:#ffc2bb}}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;overflow:hidden}
+body{font:14px/1.42 Manrope,"Segoe UI",sans-serif;color:var(--ink);padding:0 14px 10px 6px;user-select:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 26px -8px #031c1c59;padding:13px 15px;margin-top:10px;animation:in .22s ease-out}
+@keyframes in{from{transform:translateX(30px);opacity:0}}@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.top{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--strong);font-weight:600}.top span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+b{display:block;font-weight:600;margin-top:3px;overflow-wrap:anywhere}p{margin:2px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;max-height:5.7em;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}button{font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--soft)}button.go{background:var(--go);border-color:transparent;color:var(--on)}button.no{color:var(--no)}button.x{border:0;padding:0 4px;font-size:17px;line-height:1;color:var(--muted);background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--strong);outline-offset:1px}
+form{display:flex;gap:7px;margin-top:10px}input{flex:1;min-width:0;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 10px;user-select:text}
+</style></head><body><div id="list"></div><script src="popup.js"></script></body></html>

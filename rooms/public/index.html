@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031c1c"><meta name="robots" content="noindex">
+<title>Sende</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z"/><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z" transform="rotate(120 50 50)"/><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z" transform="rotate(240 50 50)"/></svg><h1>Sende</h1><span class="pill" id="conn" hidden></span></header>
+<main>
+<form class="card center" id="start"><h2 data-t="codeAsk"></h2><input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="5"><p class="sub bad" id="codeBad" role="alert"></p><button type="submit" data-t="connect"></button><button type="button" id="make" class="alt or" data-t="make"></button></form>
+<section class="card center" id="msg" hidden><div class="spin" id="spin"></div><div class="big" id="myCode" hidden></div><p id="msgText" style="margin:0" role="status"></p><button id="again" class="alt or" data-t="again" hidden></button></section>
+<section class="card" id="check" hidden><h2 data-t="same"></h2><p class="sub" id="checkText"></p><div class="big" id="number"></div><div class="pair"><button class="alt" id="no" data-t="no"></button><button id="yes" data-t="yes"></button></div></section>
+<section class="card" id="ask" hidden><h2 id="askText"></h2><ul class="names" id="askNames"></ul><div class="pair"><button class="alt" id="decline" data-t="decline"></button><button id="accept" data-t="accept"></button></div></section>
+<section class="card" id="notes" hidden></section>
+<section class="card" id="got" hidden><h2 id="gotTitle"></h2><button id="photos" hidden></button><p class="muted" id="photosHint" data-t="photosHint" hidden></p><div id="gotList" style="margin-top:16px"></div></section>
+<div id="put" hidden>
+<section class="card"><h2 id="putTitle"></h2><p class="sub" data-t="anyFiles"></p><input type="file" id="pick" multiple hidden><button id="pickBtn" data-t="chooseFiles"></button>
+<form id="spinForm" hidden><p class="muted" id="spinText" role="alert"></p><input class="pinIn" id="spinIn" dir="ltr" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="PIN" aria-label="PIN"><button type="submit" data-t="send"></button></form>
+<p class="muted" data-t="keep"></p><div id="putList" style="margin-top:14px" hidden></div></section>
+<section class="card"><h3 data-t="textTitle"></h3><textarea id="textIn" rows="2" dir="auto" maxlength="60000"></textarea><button id="textBtn" class="alt" data-t="sendText"></button></section></div>
+</main><footer data-t="safe"></footer>
+<script type="module" src="app.js"></script>
+</body></html>

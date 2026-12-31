@@ -1,0 +1,29 @@
+# built or fetched, never committed
+node_modules/
+dist/
+build/
+!windows/build/
+.gradle/
+.kotlin/
+.wrangler/
+windows/companion/scrcpy/
+windows/companion/camera/out/
+windows/companion/voice/out/
+windows/companion/voice/run/
+*.apk
+*.exe
+*.dll
+
+# yours alone
+local.properties
+keystore.properties
+rooms.properties
+*.jks
+*.keystore
+.dev.vars
+.env*
+errors.log
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

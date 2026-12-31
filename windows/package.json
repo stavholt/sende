@@ -1,0 +1,54 @@
+{
+  "name": "sende",
+  "productName": "Sende",
+  "version": "1.0.0",
+  "description": "Your phone and your computer, working together over your own Wi-Fi",
+  "author": "Stavholt",
+  "license": "MIT",
+  "homepage": "https://stavholt.com",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "tools": "node tools.js",
+    "helpers": "companion\\camera\\build.bat && companion\\voice\\build.bat",
+    "test": "node --test test/tools.test.js \"companion/test/*.test.js\" && node --test --test-force-exit test/engine.test.js test/nearby.test.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.stavholt.sende",
+    "productName": "Sende",
+    "copyright": "Powered by Stavholt.com",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "build/icon.png", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sende",
+      "artifactName": "Sende-Setup-${version}.${ext}",
+      "include": "build/companion.nsh"
+    },
+    "extraResources": [
+      {
+        "from": "companion",
+        "to": "companion",
+        "filter": [
+          "companion.js", "app.json", "Sende.apk", "lib/**", "ui/**", "LICENCES.txt", "scrcpy/**",
+          "camera/out/64/feeder.exe", "camera/out/64/pcinput.exe", "camera/out/64/touchpad.exe",
+          "camera/out/64/sendecamera.dll", "camera/out/32/sendecamera.dll", "voice/out/voice.exe", "voice/run/**"
+        ]
+      }
+    ]
+  }
+}

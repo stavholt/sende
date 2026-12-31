@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page">24dp</dimen>
+    <dimen name="art_w">146dp</dimen>
+    <dimen name="art_h">155dp</dimen>
+    <dimen name="hero_end">156dp</dimen>
+    <dimen name="hero_title">24sp</dimen>
+    <dimen name="done_side">80dp</dimen>
+</resources>

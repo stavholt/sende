@@ -1,0 +1,68 @@
+/* What the desktop window adds to theme.css */
+body { background: var(--canvas); user-select: none; }
+.app { min-height: 100vh; }
+.hero .actions { flex-wrap: wrap; }
+.hero .words { max-width: 56%; }
+.thumb { object-fit: cover; }
+.thumb.pic { background: var(--soft); }
+.item { cursor: pointer; }
+.item .end { font-size: 14px; }
+.item:focus-visible { outline-offset: -3px; }
+.note { padding: 15px 0; }
+.note + .note { border-top: 1px solid var(--line); }
+.note p { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 6.2em; overflow: auto; user-select: text; }
+.chips { gap: 8px; flex-wrap: wrap; margin-bottom: 16px; display: flex; }
+.chips .btn.on { border-color: var(--primary); background: var(--active); color: var(--strong); }
+.pairCode { user-select: text; }
+.pairCode svg { width: 250px; height: 250px; padding: 10px; }
+.code { text-align: center; letter-spacing: 0.3em; font-size: 26px; font-weight: 600; margin: 16px 0 6px; user-select: text; }
+.code::placeholder { color: var(--line); }
+.check { display: flex; gap: 10px; align-items: center; margin-top: 14px; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--primary); margin: 0; }
+dialog .field { margin-top: 12px; user-select: text; }
+dialog select.field { padding: 9px 12px; }
+.mono { max-height: 300px; overflow: auto; white-space: pre-wrap; font-size: 14px; user-select: text; }
+.path { overflow-wrap: anywhere; user-select: text; }
+#drop { position: fixed; inset: 0; z-index: 9; background: color-mix(in srgb, var(--paper) 70%, transparent); display: grid; place-items: center; padding: 26px; }
+#drop[hidden] { display: none; }
+#drop div { width: 100%; height: 100%; display: grid; place-items: center; border: 3px dashed var(--primary); border-radius: 16px; font-size: 24px; font-weight: 600; background: color-mix(in srgb, var(--active) 75%, transparent); }
+/* The ring that becomes a tick, as in the Android app */
+.ring { width: 26px; height: 26px; flex: none; border-radius: 50%; background: conic-gradient(var(--primary) calc(var(--p) * 1%), var(--line) 0); display: grid; place-items: center; transition: border-radius 0.25s, background 0.2s; }
+.ring:before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); }
+.ring svg { display: none; }
+.ring.ok { border-radius: 8px; background: var(--green); color: var(--paper); animation: pop 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.ring.ok:before { display: none; }
+.ring.ok svg { display: block; }
+.moving { animation: glow 1.8s ease-in-out infinite; }
+.btn:active { transform: scale(1.01, 0.95); }
+@keyframes pop { 0% { transform: scale(0.6); } }
+@keyframes glow { 50% { border-color: var(--primary); } }
+@keyframes beat { 50% { transform: scale(1.7); } }
+.just .dot { animation: beat 0.42s; }
+.off .dot { animation: glowdot 1.6s ease-in-out infinite; }
+@keyframes glowdot { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { *, *:before { animation: none !important; } }
+@container (max-width: 600px) { .hero .words { max-width: 100%; } .hero .stat { max-width: 62%; } }
+.hero { overflow: clip; }
+@container (min-width: 951px) { .item { grid-template-columns: minmax(160px, 1.22fr) minmax(150px, 1fr) 0.35fr minmax(118px, auto) 31px; } }
+.item .end { white-space: nowrap; }
+.list .device { padding: 14px 0; }
+.note:first-child { padding-top: 2px; }
+.note:last-child { padding-bottom: 0; }
+.item .ic { align-self: center; display: grid; place-items: center; }
+.big { font-size: 40px; font-weight: 600; letter-spacing: 0.2em; text-indent: 0.2em; text-align: center; background: var(--soft); border-radius: 16px; padding: 16px; margin: 14px 0 4px; }
+.names { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--body); }
+.names li { overflow-wrap: anywhere; padding: 3px 0; }
+.btn.choice.chosen { border-color: var(--primary); background: var(--active); }
+.tiny { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.device .btn + .btn { margin-inline-start: 8px; }
+.small-cancel { min-height: 36px; padding: 0 13px; gap: 6px; font-size: 14px; }
+/* Side navigation and the bar at the bottom of a narrow window are the same dark rail */
+.rail .self strong { color: #fff; }
+.rail .self .sub { color: #b5cbc5; }
+.rail .self .tile { background: none; border-color: #2a6a62; color: #b5cbc5; }
+.rail :focus-visible, .bottom :focus-visible { outline-color: var(--mint-brand); outline-offset: -3px; }
+.bottom { background: var(--nav); border-top: 0; }
+.bottom .nav.selected { color: #fff; }
+.mobile .logo svg { color: var(--strong); }
+.logo b { color: inherit; }

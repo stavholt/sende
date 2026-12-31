@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/btn_plain" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="13dp" android:paddingBottom="13dp">
+
+    <ImageView style="@style/Thumb" android:src="@drawable/ic_phone" />
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:orientation="vertical">
+
+        <TextView android:id="@+id/name" style="@style/Txt.Name" />
+
+        <TextView android:id="@+id/meta" style="@style/Txt.Sub" android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_next" android:tint="@color/muted" />
+</LinearLayout>

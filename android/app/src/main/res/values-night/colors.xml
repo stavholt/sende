@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="canvas">#031C1C</color>
+    <color name="paper">#004E46</color>
+    <color name="nav">#0B3130</color>
+    <color name="soft">#0B3130</color>
+    <color name="text">#FFFFFF</color>
+    <color name="body">#FFFFFF</color>
+    <color name="muted">#B5CBC5</color>
+    <color name="line">#2A6A62</color>
+    <color name="edge">#9DBBB4</color>
+    <color name="active">#12403D</color>
+    <color name="primary">#56F1C4</color>
+    <color name="on_primary">#031C1C</color>
+    <color name="strong">#56F1C4</color>
+    <color name="green">#56F1C4</color>
+    <color name="mint">#0B3F38</color>
+    <color name="sky">#0B3130</color>
+    <color name="blue">#FFFFFF</color>
+    <color name="danger">#FFC2BB</color>
+    <color name="danger_soft">#551813</color>
+    <color name="hero">#0B3130</color>
+    <color name="hero_line">#2A6A62</color>
+    <color name="hero_text">#B5CBC5</color>
+    <color name="hero_title">#FFFFFF</color>
+    <color name="hero_button">#56F1C4</color>
+    <color name="hero_on">#031C1C</color>
+    <color name="toast">#031C1C</color>
+    <color name="on_toast">#FFFFFF</color>
+    <color name="ripple">#22FFFFFF</color>
+    <color name="warning">#FFD88A</color>
+</resources>

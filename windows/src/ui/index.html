@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'" />
+    <title>Sende</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="desktop.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <nav class="rail" id="rail" aria-label="Main"></nav>
+      <div class="frame">
+        <div class="mobile" id="mobile"></div>
+        <main id="page"></main>
+      </div>
+      <nav class="bottom" id="bottom" aria-label="Main"></nav>
+    </div>
+    <div id="drop" hidden><div></div></div>
+    <dialog aria-labelledby="modalHead" id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <template id="wall">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="100%"
+        height="100%"
+        viewBox="0 0 130 274"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path fill="#004e46" d="M0 0H130V274H0z" />
+        <path fill="#177366" d="M-4 142C51 142 47 63 133 42V-4H-4Z" />
+        <path fill="#1f8a6f" d="M-8 203C24 61 104 103 139 12V292H-8Z" />
+        <path
+          fill="#031c1c"
+          d="M-10 246C12 173 50 154 97 145C124 140 146 119 151 105V290H-10Z"
+        />
+        <path fill="#56f1c4" d="M-7 263C32 167 99 216 141 97V291H-7Z" />
+      </svg>
+    </template>
+    <script src="icons.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pageSettings"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/page"
+    android:paddingTop="12dp"
+    android:paddingEnd="@dimen/page"
+    android:paddingBottom="20dp">
+
+    <TextView style="@style/Txt.H1" android:text="@string/nav_settings" />
+
+    <TextView style="@style/Txt.H2" android:layout_marginTop="18dp" android:layout_marginBottom="12dp" android:text="@string/this_phone" />
+
+    <LinearLayout style="@style/Box" android:divider="@drawable/line" android:paddingTop="6dp" android:paddingBottom="6dp" android:showDividers="middle">
+
+        <LinearLayout android:id="@+id/nameBtn" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/btn_plain" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:minHeight="64dp" android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView style="@style/Txt.Name" android:text="@string/phone_name" />
+
+                <TextView android:id="@+id/nameSub" style="@style/Txt.Sub" android:layout_width="match_parent" android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <TextView style="@style/Txt.Name" android:text="@string/change" android:textColor="@color/strong" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="64dp" android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView style="@style/Txt.Name" android:text="@string/sender_pin" />
+
+                <TextView android:id="@+id/pinSub" style="@style/Txt.Sub" android:layout_width="match_parent" android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <Switch android:id="@+id/pinSwitch" android:layout_width="wrap_content" android:layout_height="48dp" android:contentDescription="@string/sender_pin" android:showText="false" android:switchMinWidth="42dp" android:thumb="@drawable/switch_thumb" android:track="@drawable/switch_track" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="64dp" android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView style="@style/Txt.Name" android:text="@string/auto_accept" />
+
+                <TextView style="@style/Txt.Sub" android:layout_width="match_parent" android:layout_marginTop="2dp" android:text="@string/auto_sub" />
+            </LinearLayout>
+
+            <Switch android:id="@+id/autoSwitch" android:layout_width="wrap_content" android:layout_height="48dp" android:contentDescription="@string/auto_accept" android:showText="false" android:switchMinWidth="42dp" android:thumb="@drawable/switch_thumb" android:track="@drawable/switch_track" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button android:id="@+id/mineBtn" style="@style/Btn" android:layout_marginTop="8dp" android:drawableStart="@drawable/ic_phone" android:drawablePadding="10dp" android:drawableTint="@color/text" android:gravity="center_vertical|start" android:text="@string/my_devices" />
+
+    <TextView style="@style/Txt.H2" android:layout_marginTop="24dp" android:layout_marginBottom="12dp" android:text="@string/receiving" />
+
+    <LinearLayout style="@style/Box" android:divider="@drawable/line" android:paddingTop="6dp" android:paddingBottom="6dp" android:showDividers="middle">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="64dp" android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView style="@style/Txt.Name" android:text="@string/gallery" />
+
+                <TextView style="@style/Txt.Sub" android:layout_width="match_parent" android:layout_marginTop="2dp" android:text="@string/gallery_sub" />
+            </LinearLayout>
+
+            <Switch android:id="@+id/gallerySwitch" android:layout_width="wrap_content" android:layout_height="48dp" android:contentDescription="@string/gallery" android:showText="false" android:switchMinWidth="42dp" android:thumb="@drawable/switch_thumb" android:track="@drawable/switch_track" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="64dp" android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView style="@style/Txt.Name" android:text="@string/jpg" />
+
+                <TextView style="@style/Txt.Sub" android:layout_width="match_parent" android:layout_marginTop="2dp" android:text="@string/jpg_sub" />
+            </LinearLayout>
+
+            <Switch android:id="@+id/jpgSwitch" android:layout_width="wrap_content" android:layout_height="48dp" android:contentDescription="@string/jpg" android:showText="false" android:switchMinWidth="42dp" android:thumb="@drawable/switch_thumb" android:track="@drawable/switch_track" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button android:id="@+id/forgetBtn" style="@style/Btn" android:layout_marginTop="8dp" android:drawableStart="@drawable/ic_computer" android:drawablePadding="10dp" android:drawableTint="@color/text" android:gravity="center_vertical|start" android:text="@string/computer_title" android:visibility="gone" />
+
+    <TextView android:id="@+id/versionText" style="@style/Txt.H2" android:layout_marginTop="24dp" android:layout_marginBottom="12dp" />
+
+    <LinearLayout style="@style/Box">
+
+        <TextView android:id="@+id/filesStay" style="@style/Txt.Sub" android:layout_width="match_parent" android:text="@string/files_stay" />
+
+        <Button android:id="@+id/privacyBtn" style="@style/Btn" android:layout_marginTop="8dp" android:drawableStart="@drawable/ic_doc" android:drawablePadding="10dp" android:drawableTint="@color/text" android:gravity="center_vertical|start" android:text="@string/privacy_policy"  />
+
+        <Button android:id="@+id/licencesBtn" style="@style/Btn" android:layout_marginTop="8dp" android:drawableStart="@drawable/ic_doc" android:drawablePadding="10dp" android:drawableTint="@color/text" android:gravity="center_vertical|start" android:text="@string/licences"  />
+    </LinearLayout>
+
+    <TextView style="@style/Txt.Sub" android:layout_width="match_parent" android:layout_marginTop="20dp" android:gravity="center" android:text="@string/made_by" />
+</LinearLayout>
+</ScrollView>

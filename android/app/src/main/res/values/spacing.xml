@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="ls_body" type="dimen" format="float">0</item>
+    <item name="ls_h1" type="dimen" format="float">-0.018</item>
+    <item name="ls_h2" type="dimen" format="float">-0.012</item>
+</resources>

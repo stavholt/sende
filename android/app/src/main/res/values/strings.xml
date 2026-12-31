@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Sende</string>
+    <string name="send">Send files</string>
+    <string name="receive">Receive</string>
+    <string name="received_files">Received files</string>
+    <string name="how_it_works">The other phone or computer doesn\'t need this app. It opens a page in its browser.</string>
+    <string name="nav_history">History</string>
+    <string name="recent">Recent transfers</string>
+    <string name="view_history">View history</string>
+    <string name="tab_all">All</string>
+    <string name="tab_received">Received</string>
+    <string name="tab_sent">Sent</string>
+    <string name="search_files">Search files</string>
+    <string name="no_transfers">No transfers yet</string>
+    <string name="no_matches">No matching files</string>
+    <string name="show_more">Show more</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_text">This only clears the list. Your files stay where they are.</string>
+    <string name="clear">Clear</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove">Remove from list</string>
+    <string name="open">Open</string>
+    <string name="from_peer">From %1$s</string>
+    <string name="to_peer">To %1$s</string>
+
+    <string name="computer_title">Connect a computer</string>
+    <string name="computer_sub">Send and receive with Windows, Mac or Linux</string>
+    <string name="waiting_computer">Waiting for the computer…</string>
+    <string name="computer_step1">On the computer, join this Wi-Fi network</string>
+    <string name="computer_step">Open Sende on a computer on the same Wi-Fi. Or open this address in its browser</string>
+    <string name="computer_code">Type this code on the computer</string>
+    <string name="show_address">Show the address again</string>
+    <string name="empty_both">Files you send or receive show up here.</string>
+    <string name="notif_computer">Connected for sharing. Tap to see progress.</string>
+
+    <string name="backup">Back up new photos</string>
+    <string name="backup_sub">Only what\'s new since last time</string>
+    <string name="backup_explain">Choose your Camera folder once. After that, Sende sends only the photos and videos you\'ve taken since the last backup, as one ZIP file.</string>
+    <string name="choose_folder">Choose folder</string>
+    <string name="no_folder_picker">This phone can\'t choose folders</string>
+    <string name="reading_folder">Looking through the folder…</string>
+    <string name="folder_empty">Nothing new to send in that folder</string>
+    <string name="whole_folder">Whole folder</string>
+    <string name="folder_size" translatable="false">%1$s, %2$s</string>
+
+    <string name="text_or_link">Text or link</string>
+    <string name="text_hint">Type or paste here</string>
+    <string name="add">Add</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="open_link">Open link</string>
+
+    <string name="err_location">Turn on Location. This Android version needs it to create the Wi-Fi.</string>
+    <string name="err_address">The Wi-Fi started but its address couldn\'t be found. Tap Try again, or use the same Wi-Fi instead.</string>
+    <string name="err_turned_off">The Wi-Fi was turned off. Tap Try again.</string>
+    <string name="err_not_on_wifi">This phone isn\'t on Wi-Fi. Connect both devices to the same Wi-Fi, then tap Try again.</string>
+    <string name="err_permission">Sende needs the Nearby devices or Location permission to create the Wi-Fi. Allow it in Settings, or use the same Wi-Fi instead.</string>
+    <string name="err_busy">The Wi-Fi is already starting. Wait a moment and tap Try again.</string>
+    <string name="err_generic">Couldn\'t start the Wi-Fi. Make sure Wi-Fi is on and Airplane mode is off, then tap Try again.</string>
+    <string name="err_hotspot_on">Couldn\'t start the Wi-Fi because this phone\'s normal hotspot is on. Turn it off and tap Try again, or use the same Wi-Fi instead.</string>
+    <string name="err_not_allowed">This phone doesn\'t allow hotspots (blocked by its settings or carrier). Use the same Wi-Fi instead.</string>
+    <string name="nav_transfers">Transfers</string>
+    <string name="nav_settings">Settings</string>
+    <string name="in_progress">In progress</string>
+    <string name="saved_in">Photos in the Gallery, other files in Downloads › Sende</string>
+    <string name="no_internet">No internet needed</string>
+    <string name="hero_ready">Ready</string>
+    <string name="hero_title">Phone to phone</string>
+    <string name="connected">Connected</string>
+    <string name="files_stay">Files go straight from one phone to the other. They are never uploaded.</string>
+    <string name="licences">Open source licences</string>
+    <string name="app_version" translatable="false">Sende %1$s</string>
+
+    <string name="what_to_send">What do you want to send?</string>
+    <string name="photos_videos">Photos and videos</string>
+    <string name="files">Choose files</string>
+    <string name="nothing_picked">No files picked</string>
+
+    <string name="send_title">Send files</string>
+    <string name="receive_title">Receive files</string>
+    <string name="starting_wifi">Setting up Wi-Fi…</string>
+    <string name="wifi_problem">Wi-Fi problem</string>
+    <string name="waiting_scan">Waiting for the other phone…</string>
+    <string name="connected_to">Connected to %1$s</string>
+    <string name="reconnecting">The other phone left the page. Open it again to continue.</string>
+    <string name="android_phone">Android phone</string>
+    <string name="computer">computer</string>
+    <string name="other_phone">the other phone</string>
+
+    <string name="step1">1. Join Wi-Fi</string>
+    <string name="step1_help">Scan with the other phone, then tap Join. The next code appears by itself.</string>
+    <string name="step2">2. Open page</string>
+    <string name="step2_help">Now scan this code and tap the link</string>
+    <string name="qr_code">QR code for the other phone</string>
+    <string name="joined_next">It joined. Show the next code</string>
+    <string name="lan_step">Put both phones on the same Wi-Fi, then scan this with the other phone\'s camera</string>
+    <string name="wifi_info">Wi-Fi: %1$s\nPassword: %2$s</string>
+    <string name="wifi_open">Wi-Fi: %1$s (no password)</string>
+    <string name="url_info">Or open %1$s and type this code</string>
+    <string name="fast_wifi">Fast Wi-Fi (5 GHz)</string>
+    <string name="fast_on">Other phone can\'t find this network? Turn this off.</string>
+    <string name="fast_off">Standard Wi-Fi is slower but works with every phone.</string>
+    <string name="fast_failed">This phone couldn\'t start 5 GHz, so it\'s using standard Wi-Fi.</string>
+    <string name="hotspot_trouble">Not working? Use the same Wi-Fi instead</string>
+    <string name="use_same_wifi">Use the same Wi-Fi instead</string>
+    <string name="use_own_wifi_instead">Create this phone\'s own Wi-Fi instead</string>
+    <string name="try_again">Try again</string>
+    <string name="open_location">Turn on Location</string>
+    <string name="show_qr">Show QR codes again</string>
+    <string name="no_permission_lan">Without that permission the phone can\'t create its own Wi-Fi. Put both phones on the same Wi-Fi instead.</string>
+
+    <string name="add_files">Add more files</string>
+    <string name="open_received">Open received files</string>
+    <string name="stop">Stop</string>
+    <string name="keep_running">Keep running</string>
+    <string name="stop_q">Stop the transfer?</string>
+    <string name="stop_q_msg">The other phone will be disconnected. Files already saved are kept.</string>
+    <string name="empty_send">No files yet. Tap Add more files.</string>
+    <string name="empty_receive">Files you receive show up here.</string>
+    <string name="waiting">Waiting</string>
+    <string name="sending_pct" translatable="false">%1$d%%</string>
+    <string name="receiving_pct" translatable="false">%1$d%%</string>
+    <string name="sent">Sent</string>
+    <string name="saved">Saved</string>
+    <string name="already_here">Already here</string>
+    <string name="failed">Failed</string>
+    <string name="saved_as">Saved as %1$s</string>
+    <string name="summary">%1$s of %2$s</string>
+    <string name="files_done">%1$d of %2$d files done</string>
+    <string name="percent" translatable="false">%1$d%%</string>
+    <string name="speed_left">%1$s/s, %2$s</string>
+    <string name="under_a_minute">%1$d sec left</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d min left</item>
+        <item quantity="other">%1$d min left</item>
+    </plurals>
+    <string name="start_failed">Couldn\'t start: %1$s</string>
+    <string name="find_in_downloads">Open your Files app and look in Downloads › Sende</string>
+    <string name="all_sent">All sent</string>
+    <string name="all_received">All received</string>
+    <string name="done_to">%1$s (%2$s) sent to %3$s</string>
+    <string name="done_from">%1$s (%2$s) from %3$s</string>
+    <string name="send_more">Send more files</string>
+    <string name="see_files">File list</string>
+    <string name="done">Done</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="made_by" translatable="false">Powered by Stavholt.com</string>
+
+    <plurals name="devices">
+        <item quantity="one">%1$d device</item>
+        <item quantity="other">%1$d devices</item>
+    </plurals>
+    <plurals name="of_phones">
+        <item quantity="one">%1$d of %2$d phone</item>
+        <item quantity="other">%1$d of %2$d phones</item>
+    </plurals>
+    <plurals name="added_files">
+        <item quantity="one">Added %1$d file</item>
+        <item quantity="other">Added %1$d files</item>
+    </plurals>
+
+    <string name="channel_name">Transfers</string>
+    <string name="notif_send">Sharing files. Tap to see progress.</string>
+    <string name="notif_receive">Ready to receive files. Tap to see progress.</string>
+    <string name="receiving">Receiving</string>
+    <string name="gallery">Show photos in the Gallery</string>
+    <string name="gallery_sub">Received photos and videos go to a Sende album.</string>
+    <string name="jpg">Save iPhone photos as JPG</string>
+    <string name="jpg_sub">Opens on older phones and computers. Replaces the HEIC file.</string>
+    <string name="open_downloads">Open the Downloads folder</string>
+    <string name="forgotten">Computers need the code again</string>
+    <plurals name="forget_computers">
+        <item quantity="one">Forget %1$d remembered computer</item>
+        <item quantity="other">Forget %1$d remembered computers</item>
+    </plurals>
+
+    <!-- 1.6 -->
+    <string name="nearby">Nearby</string>
+    <string name="find_title">Who can find me</string>
+    <string name="find_explain">Phones on the same Wi-Fi can find this one while Sende is open.</string>
+    <string name="find_mine">My devices</string>
+    <string name="find_everyone">Everyone for 10 minutes</string>
+    <string name="find_hidden">Hidden</string>
+    <string name="tap_to_send">Tap to send</string>
+    <string name="my_device">My device</string>
+    <string name="nearby_title">Phone nearby</string>
+    <string name="nearby_ask">%1$s is nearby. Connect?</string>
+    <string name="ignore">Ignore</string>
+    <string name="connect">Connect</string>
+    <string name="ask_title">Accept this?</string>
+    <string name="ask_send">%1$s wants to send %2$s.</string>
+    <string name="ask_text">%1$s wants to send text.</string>
+    <string name="ask_both">%1$s wants to send %2$s and text.</string>
+    <string name="ask_files">%1$s (%2$s)</string>
+    <string name="ask_open">If you accept, anything else it sends is saved too until you stop.</string>
+    <string name="ask_mine">This is one of your devices.</string>
+    <string name="and_more">and %1$d more</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+    <string name="pair_choice">This is my own device</string>
+    <string name="pair_title">Is this your device?</string>
+    <string name="pair_ask">Check that %1$s shows the same number. Your own devices can always find each other, and their files are saved without asking.</string>
+    <string name="pair_yes">It matches</string>
+    <string name="check_no">No</string>
+    <string name="paired">%1$s is now one of your devices</string>
+    <string name="pair_no">%1$s said no</string>
+    <string name="pair_failed">Couldn\'t connect to %1$s. Keep Sende open on both phones and try again.</string>
+    <string name="check_title">Same number on both?</string>
+    <string name="check_ask">%1$s joined. Check that the other screen shows this number. If it doesn\'t, someone else is in the room.</string>
+    <string name="check_yes">It matches</string>
+    <string name="pin_title">PIN needed</string>
+    <string name="pin_ask">%1$s asks for a PIN. Its owner can tell you.</string>
+    <string name="pin_wrong">That PIN isn\'t right. Ask the owner of %1$s.</string>
+    <string name="pin_hint">PIN</string>
+    <string name="send_now">Send</string>
+    <string name="this_phone">This phone</string>
+    <string name="phone_name">This phone\'s name</string>
+    <string name="phone_name_explain">Other devices see this name.</string>
+    <string name="change">Change</string>
+    <string name="save">Save</string>
+    <string name="sender_pin">Ask senders for a PIN</string>
+    <string name="sender_pin_sub">They type it before they can send. Your own devices don\'t need it.</string>
+    <string name="sender_pin_on">PIN: %1$s</string>
+    <string name="sender_pin_choose">Choose 4 to 8 digits.</string>
+    <string name="sender_pin_short">Use at least 4 digits</string>
+    <string name="auto_accept">Save from my devices without asking</string>
+    <string name="auto_sub">Turn off to be asked every time.</string>
+    <string name="my_devices">My devices</string>
+    <string name="my_devices_n">My devices (%1$d)</string>
+    <string name="my_devices_none">None yet. Tap a nearby phone, then choose \"This is my own device\".</string>
+    <string name="my_devices_remove">Tap a device to remove it.</string>
+    <string name="waiting_accept">Waiting for %1$s to accept…</string>
+    <string name="declined_by">%1$s declined</string>
+    <string name="not_connected">Not connected</string>
+    <string name="lost_wait">Waiting for %1$s to come back…</string>
+    <string name="peer_hidden">%1$s doesn\'t let this phone find it. On that phone, choose Everyone under Who can find me.</string>
+    <string name="peer_lost">Lost the connection to %1$s. Open Sende on it and try again.</string>
+    <string name="connecting">Connecting…</string>
+    <string name="waiting_check">Waiting for %1$s to check the number…</string>
+    <string name="room_title">Over the internet</string>
+    <string name="room_sub">With a 5-letter code, on different networks</string>
+    <string name="room_explain">For two devices that aren\'t on the same Wi-Fi. Files pass through our server, locked so that only your two devices can open them. This uses mobile data if you\'re not on Wi-Fi.</string>
+    <string name="room_make">Make a code</string>
+    <string name="room_type">Type a code</string>
+    <string name="room_code_hint">Code</string>
+    <string name="room_bad_code">A code has 5 letters. I, L and O are never used.</string>
+    <string name="room_help">On the other phone, open Sende, choose Over the internet and type this code</string>
+    <string name="room_iphone">On an iPhone, scan this with the camera instead</string>
+    <string name="room_none">There\'s no room with the code %1$s. A code works for 10 minutes.</string>
+    <string name="room_full">Two devices are already in this room.</string>
+    <string name="room_time">This room\'s time is up. Make a new code to continue.</string>
+    <string name="room_much">This room reached its limit. Make a new code to continue.</string>
+    <string name="room_busy">Rooms are full for today. Try again tomorrow, or connect over Wi-Fi.</string>
+    <string name="room_unsafe">Sende stopped because the connection wasn\'t safe. Make a new code.</string>
+    <string name="room_left">%1$s left the room.</string>
+    <string name="room_unreachable">Can\'t reach the server. Check your internet connection.</string>
+    <string name="room_new">Make a new code</string>
+    <string name="channel_ask">Requests to send</string>
+    <plurals name="find_everyone_left">
+        <item quantity="one">Everyone, %1$d min left</item>
+        <item quantity="other">Everyone, %1$d min left</item>
+    </plurals>
+    <string name="files_stay_rooms">On Wi-Fi, files go straight from one phone to the other and are never uploaded. Over the internet they pass through our server, locked so that only your two devices can open them.</string>
+    <string name="scan_code">Scan a computer\'s code</string>
+    <string name="scan_sub">Connects straight to Sende on it</string>
+    <string name="scan_bad">That isn\'t a Sende code. On the computer, open Sende and click Show QR code.</string>
+    <string name="scan_wait">Connecting to the computer…</string>
+    <string name="scan_far">The computer hasn\'t answered yet. It must be on this phone\'s hotspot, or both on the same Wi-Fi.</string>
+    <string name="lan_yours">Your hotspot is on, so Sende uses it and your internet stays on. Join it with the other device, then scan this.</string>
+    <string name="stop_laptop" translatable="false">Stop it</string>
+    <string name="open_settings" translatable="false">Open settings</string>
+    <string name="remove_it" translatable="false">Remove</string>
+</resources>
