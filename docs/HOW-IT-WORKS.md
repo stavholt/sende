@@ -5,6 +5,7 @@
 | `windows/src` | The window, and sending files (Electron) |
 | `windows/companion` | Everything that works together with an Android phone |
 | `android` | The phone app (Kotlin) |
+| `site` | The website, one file. GitHub puts it online when it changes |
 | `rooms` | Optional server for sending over the internet (Cloudflare Worker) |
 
 ## Sending files

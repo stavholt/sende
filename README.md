@@ -1,6 +1,7 @@
 <p align="center"><img src="windows/build/icon.png" width="88" alt=""></p>
 <h1 align="center">Sende</h1>
 <p align="center">Your phone and your computer, working together over your own Wi-Fi.<br>Free and open source. Powered by <a href="https://stavholt.com">Stavholt.com</a>.</p>
+<p align="center"><a href="https://stavholt.github.io/sende/"><b>See every feature in action</b></a></p>
 
 ![Sende on Windows, with sample data](docs/screens/windows-light.png)
 
