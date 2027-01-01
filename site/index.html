@@ -46,6 +46,7 @@ h1{font:400 56px/62px Manrope,sans-serif;letter-spacing:-.022em;text-wrap:balanc
 h2{font:600 36px/44px Manrope,sans-serif;letter-spacing:-.018em;text-wrap:balance}
 .step>p:not(.lead):not(.hint){margin-top:16px;color:var(--muted);max-width:40em}
 .facts{margin-top:20px;border-top:1px solid var(--line);width:100%}.facts li{padding:10px 0;border-bottom:1px solid var(--line)}
+.acts.try{margin-top:20px}.hint2{margin-top:16px;max-width:41em;font-size:14px;line-height:20px;color:var(--muted)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .step .hint{margin-top:16px;font-size:14px;line-height:20px;color:var(--muted)}
 .stagecol{min-width:0}.pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -149,8 +150,10 @@ h2{font:600 36px/44px Manrope,sans-serif;letter-spacing:-.018em;text-wrap:balanc
 <section class="step" data-scene="hello" data-tone="dark" id="hello">
  <h1>Your phone and your computer, working together.</h1>
  <p class="lead">Sende sends files between them. It also brings your phone’s screen, camera, calls and messages to your computer, straight over your own Wi-Fi.</p>
- <div class="acts"><a class="btn main big get" href="https://github.com/stavholt/sende">Get Sende on GitHub</a><button class="btn big" data-do="send">Send the photo</button></div>
- <p class="hint">Or drag the photo from the phone to the laptop. Free, open source, no account and no ads.</p>
+ <div class="acts"><a class="btn main big exe" href="https://github.com/stavholt/sende/releases/latest">Download for Windows</a><a class="btn big apk" href="https://github.com/stavholt/sende/releases/latest/download/Sende.apk">Download for Android</a></div>
+ <p class="hint">Free and open source, without an account or ads. An iPhone needs no app.</p>
+ <div class="acts try"><button class="btn" data-do="send">Send the photo</button></div>
+ <p class="hint">Or drag the photo from the phone to the laptop.</p>
 </section>
 
 <section class="step" data-scene="files" id="files">
@@ -246,7 +249,9 @@ h2{font:600 36px/44px Manrope,sans-serif;letter-spacing:-.018em;text-wrap:balanc
 
 <section class="band"><div class="wide" id="start">
  <h2>How to start</h2>
- <p class="soon">The installer isn’t on GitHub yet. Until it is, you can <a href="https://github.com/stavholt/sende/blob/main/docs/BUILD.md">build Sende yourself</a>. You need Windows 10 or 11, and Android 10 or newer for the phone app.</p>
+ <p>You need Windows 10 or 11, and Android 10 or newer for the phone app. The installer isn’t signed yet, so Windows may ask: click More info, then Run anyway.</p>
+ <div class="acts"><a class="btn big exe" href="https://github.com/stavholt/sende/releases/latest">Download for Windows</a><a class="btn big apk" href="https://github.com/stavholt/sende/releases/latest/download/Sende.apk">Download for Android</a></div>
+ <p class="hint2">Only want to send files from an Android phone? Then the Android download is all the phone needs. Android asks you to allow installing from your browser.</p>
  <ol class="how">
   <li><b>Install Sende on the computer</b><span>If the firewall asks, allow it on private networks. For sending files, this is enough: put both devices on the same Wi-Fi and scan the code.</span></li>
   <li><b>Join the phone’s hotspot</b><span>This is the easiest way to connect an Android phone for everything else. The same Wi-Fi works too.</span></li>
@@ -269,7 +274,7 @@ h2{font:600 36px/44px Manrope,sans-serif;letter-spacing:-.018em;text-wrap:balanc
 <section class="end dark"><div class="wide">
  <h2>Take it, use it, make it better.</h2>
  <p>The whole program is on GitHub: read it, change it, or tell us what is missing.</p>
- <div class="acts"><a class="btn main big get" href="https://github.com/stavholt/sende">Get Sende on GitHub</a><a class="btn big" href="https://github.com/stavholt/sende/issues">Report a problem</a></div>
+ <div class="acts"><a class="btn main big exe" href="https://github.com/stavholt/sende/releases/latest">Download for Windows</a><a class="btn big apk" href="https://github.com/stavholt/sende/releases/latest/download/Sende.apk">Download for Android</a><a class="btn big" href="https://github.com/stavholt/sende/issues">Report a problem</a></div>
 </div></section>
 </main>
 <footer class="foota dark"><div><p>Powered by <a href="https://stavholt.com">Stavholt.com</a></p><a href="https://github.com/stavholt/sende/blob/main/docs/PRIVACY.md">Privacy</a><a href="https://github.com/stavholt/sende/blob/main/LICENSE">Licence</a><a href="https://github.com/stavholt/sende/blob/main/THIRD-PARTY.md">Made by others</a></div></footer>
@@ -638,8 +643,10 @@ const ALL = {
 $('#groups').innerHTML = Object.entries(ALL).map(([g, l]) => `<div class="grp"><h3>${g}</h3><dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`).join('');
 $('#find').oninput = e => { const q = e.target.value.trim().toLowerCase().split(/\s+/); let n = 0; for (const g of $$('.grp')) { const head = $('h3', g).textContent.toLowerCase(); let any = 0; for (const d of $$('dl>div', g)) { const s = head + ' ' + d.textContent.toLowerCase(), ok = q.every(w => s.includes(w)); d.hidden = !ok; d.style.display = ok ? '' : 'none'; any += ok; } g.style.display = any ? '' : 'none'; n += any; } $('#none').hidden = !!n; $('#count').textContent = n === 1 ? '1 feature' : n + ' features'; };
 
-// As soon as there is a release, the buttons lead straight to it.
-fetch('https://api.github.com/repos/stavholt/sende/releases/latest').then(r => r.ok ? r.json() : null).then(r => { const f = r?.assets?.find(a => /\.exe$/i.test(a.name)); if (!f || !/^https:\/\/github\.com\/stavholt\/sende\//.test(f.browser_download_url)) return; $$('.get').forEach(a => { a.href = f.browser_download_url; a.textContent = 'Download for Windows'; }); $('.soon').innerHTML = 'You need Windows 10 or 11, and Android 10 or newer for the phone app. The installer isn’t signed yet, so Windows may ask: click More info, then Run anyway.'; }).catch(() => {});
+// Straight to the newest installer. Without an answer the button opens the page where it lies.
+fetch('https://api.github.com/repos/stavholt/sende/releases/latest').then(r => r.ok ? r.json() : null).then(r => { const f = r?.assets?.find(a => /\.exe$/i.test(a.name)); if (f && /^https:\/\/github\.com\/stavholt\/sende\//.test(f.browser_download_url)) $$('.exe').forEach(a => { a.href = f.browser_download_url; }); }).catch(() => {});
+// On an Android phone, the download for that phone comes first.
+if (/Android/i.test(navigator.userAgent)) $$('.apk').forEach(a => { const w = a.previousElementSibling; a.classList.toggle('main', w.classList.contains('main')); w.classList.remove('main'); w.before(a); });
 
 size(); look(); if (!cur) enter(steps[0]);
 </script>

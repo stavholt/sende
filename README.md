@@ -1,7 +1,7 @@
 <p align="center"><img src="windows/build/icon.png" width="88" alt=""></p>
 <h1 align="center">Sende</h1>
 <p align="center">Your phone and your computer, working together over your own Wi-Fi.<br>Free and open source. Powered by <a href="https://stavholt.com">Stavholt.com</a>.</p>
-<p align="center"><a href="https://stavholt.github.io/sende/"><b>See every feature in action</b></a></p>
+<p align="center"><a href="https://github.com/stavholt/sende/releases/latest"><b>Download for Windows</b></a> &nbsp; <a href="https://github.com/stavholt/sende/releases/latest/download/Sende.apk"><b>Download for Android</b></a> &nbsp; <a href="https://stavholt.github.io/sende/"><b>See every feature in action</b></a></p>
 
 ![Sende on Windows, with sample data](docs/screens/windows-light.png)
 
@@ -29,10 +29,10 @@
 
 You need Windows 10 or 11 (64-bit), and Android 10 or newer for the phone app.
 
-1. Get the latest **Sende-Setup.exe** from [Releases](../../releases) and run it. The installer isn't signed yet, so Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**.
+1. Get the latest **Sende-Setup.exe** from [Releases](https://github.com/stavholt/sende/releases/latest) and run it. The installer isn't signed yet, so Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 2. If the firewall asks, allow Sende on private networks.
 
-**Only want to send files?** Put both devices on the same Wi-Fi. On an iPhone, click **Show QR code** on the computer and scan it. On Android, install **Sende.apk** from Releases and tap **Connect a computer**.
+**Only want to send files?** Put both devices on the same Wi-Fi. On an iPhone, click **Show QR code** on the computer and scan it. On Android, download [**Sende.apk**](https://github.com/stavholt/sende/releases/latest/download/Sende.apk) on the phone, open it, and tap **Connect a computer**.
 
 **Want everything?** Do this once for each Android phone:
 
