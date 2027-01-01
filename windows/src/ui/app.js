@@ -10,8 +10,8 @@ const btn = (a, t, k = '', c = '') => on(a, (k ? icon(k, 18) : '') + esc(t), 'bt
 const size = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n >= 1000 ? (n / 1e3).toFixed(1) + ' KB' : Math.round(n) + ' B';
 const files = n => n === 1 ? '1 file' : n + ' files';
 const when = t => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-/** Relay, the Stavholt symbol, with the app's name. Exact outlines: don't redraw or recolour it. */
-const logo = () => '<div class="logo"><svg width="37" height="37" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z"/><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z" transform="rotate(120 50 50)"/><path d="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 .3 61.3 6.1V35.6Z" transform="rotate(240 50 50)"/></svg><b>Sende</b></div>';
+/** Sende's own sign: a file, and in it an S that is also an arrow. With the app's name. */
+const logo = () => '<div class="logo"><svg width="37" height="37" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M24 3H58Q61.5 3 64 5.5L85.5 27Q88 29.5 88 33V85A12 12 0 0 1 76 97H24A12 12 0 0 1 12 85V15A12 12 0 0 1 24 3ZM61.04 18.96L71.54 29.46A5 5 0 0 1 71.54 36.54L61.04 47.04A5 5 0 0 1 53.96 39.96L55.93 38H45A5.5 5.5 0 0 0 45 49H55A15.5 15.5 0 0 1 55 80H31A5 5 0 0 1 31 70H55A5.5 5.5 0 0 0 55 59H45A15.5 15.5 0 0 1 45 28H55.93L53.96 26.04A5 5 0 0 1 61.04 18.96Z"/></svg><b>Sende</b></div>';
 const PAGES = [['Transfers', 'ArrowLeftRight'], ['History', 'History'], ['Settings', 'Settings2']];
 
 /** companion/ui/companion.js adds pages and more here. */

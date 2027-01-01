@@ -67,4 +67,4 @@ Found a weakness? Please read [SECURITY.md](SECURITY.md) first.
 
 ## Licence
 
-[MIT](LICENSE). Sende stands on the work of others, above all [scrcpy](https://github.com/Genymobile/scrcpy): see [THIRD-PARTY.md](THIRD-PARTY.md). The Stavholt name and symbol are not part of the licence, so give your own version its own name and icon.
+[MIT](LICENSE). Sende stands on the work of others, above all [scrcpy](https://github.com/Genymobile/scrcpy): see [THIRD-PARTY.md](THIRD-PARTY.md). The names Stavholt and Sende and the Sende icon are not part of the licence, so give your own version its own name and icon.

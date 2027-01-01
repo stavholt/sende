@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp" android:height="40dp" android:viewportWidth="100" android:viewportHeight="100">
-    <group android:pivotX="50" android:pivotY="50" android:rotation="0"><path android:fillColor="@color/strong" android:pathData="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 0.3 61.3 6.1V35.6Z" /></group>
-    <group android:pivotX="50" android:pivotY="50" android:rotation="120"><path android:fillColor="@color/strong" android:pathData="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 0.3 61.3 6.1V35.6Z" /></group>
-    <group android:pivotX="50" android:pivotY="50" android:rotation="240"><path android:fillColor="@color/strong" android:pathData="M27.7 52.25L7 35.57Q2.5 33 6.8 29L14 22.9Q17.5 20 22 22L39.3 29.6L41.8 10.2Q42.4 6 46.2 4.9L56 2Q61.3 0.3 61.3 6.1V35.6Z" /></group>
+    <path android:fillColor="@color/strong" android:fillType="evenOdd" android:pathData="M24 3H58Q61.5 3 64 5.5L85.5 27Q88 29.5 88 33V85A12 12 0 0 1 76 97H24A12 12 0 0 1 12 85V15A12 12 0 0 1 24 3ZM61.04 18.96L71.54 29.46A5 5 0 0 1 71.54 36.54L61.04 47.04A5 5 0 0 1 53.96 39.96L55.93 38H45A5.5 5.5 0 0 0 45 49H55A15.5 15.5 0 0 1 55 80H31A5 5 0 0 1 31 70H55A5.5 5.5 0 0 0 55 59H45A15.5 15.5 0 0 1 45 28H55.93L53.96 26.04A5 5 0 0 1 61.04 18.96Z" />
 </vector>
